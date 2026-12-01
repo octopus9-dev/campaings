@@ -1,0 +1,4 @@
+modules = ["nodejs-24"]
+
+[deployment]
+deploymentTarget = "cloudrun"
