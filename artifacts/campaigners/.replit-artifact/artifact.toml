@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Campaigners"
+description = "Premium on-demand campaign platform with timeline-based service discovery, demo accounts, campaign requests, annual packages and membership."
+version = "1.0.0"
+id = "artifacts/campaigners"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18497
+
+[services.development]
+run = "pnpm --filter @workspace/campaigners run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/campaigners", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/campaigners/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18497"
+BASE_PATH = "/"
