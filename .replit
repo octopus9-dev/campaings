@@ -2,7 +2,3 @@ modules = ["nodejs-24"]
 
 [deployment]
 deploymentTarget = "cloudrun"
-
-[[ports]]
-localPort = 18497
-externalPort = 80
