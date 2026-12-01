@@ -69,7 +69,7 @@ export function CategoryGrid({
           </>
         );
         const cls = cn(
-          "group flex w-full items-start gap-5 border-b border-border py-6 text-left transition-colors sm:px-4",
+          "group flex w-full items-start gap-5 border-b border-border px-4 py-6 text-left transition-colors",
           i % 2 === 0 && "sm:border-r",
           selected === c.id ? "bg-accent/8 shadow-[inset_3px_0_0_hsl(var(--accent))]" : "hover:bg-card",
         );
