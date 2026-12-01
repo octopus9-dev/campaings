@@ -358,7 +358,7 @@ export default function Landing() {
                         <SelectInput className="w-36 shrink-0 sm:w-44" {...reg("dialCode")}>
                           <option value="">Code</option>
                           {DIAL_CODES.map((d) => (
-                            <option key={d.code} value={d.code}>
+                            <option key={d.label} value={d.code}>
                               {d.label}
                             </option>
                           ))}
