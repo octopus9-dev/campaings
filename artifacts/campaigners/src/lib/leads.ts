@@ -365,9 +365,11 @@ export async function submitLead(values: LeadValues): Promise<StoredLead> {
   const endpoint = import.meta.env.VITE_LEADS_ENDPOINT as string | undefined;
 
   if (endpoint) {
+    // text/plain keeps this a "simple" request (no CORS preflight), which is
+    // what a Google Apps Script Web App endpoint needs. The body is still JSON.
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(lead),
     });
     if (!res.ok) {
