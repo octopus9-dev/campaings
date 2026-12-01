@@ -4,6 +4,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
+import Landing from '@/pages/landing';
 import Home from '@/pages/home';
 import Campaigns from '@/pages/campaigns';
 import TimelinePage from '@/pages/timeline';
@@ -20,7 +21,8 @@ function Router() {
   return (
     <RoutedErrorBoundary>
       <Switch>
-        <Route path="/" component={Home} />
+        <Route path="/" component={Landing} />
+        <Route path="/full" component={Home} />
         <Route path="/campaigns" component={Campaigns} />
         <Route path="/campaigns/request" component={RequestPage} />
         <Route path="/campaigns/1-day">{() => <TimelinePage key="1" slug="1-day" />}</Route>
